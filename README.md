@@ -39,7 +39,7 @@ solution varies by frame.
 
 **Budget allocation (node counts only, never wall-clock).** Pass 1 gives every cube a solution
 (700k nodes per view, g ≤ 11, with a first-solution fallback). Pass 1.5 sweeps g ≤ 12 on each
-cube's lowest-bound view. Phase A then spends the bulk of the 50M-node budget on g = 13 view
+cube's lowest-bound view. Phase A then spends the bulk of the 110M-node budget on g = 13 view
 searches chosen by a priority rule — cubes that just improved stay hot, stubborn cubes cool
 down as their view rank advances — and Phase B spends any remainder on g = 14 searches.
 A cube leaves the pool at 14 moves (maximum score is already guaranteed there).
@@ -49,13 +49,13 @@ two Dial bounds, and the radius-6 distance ball (~11s on the development VM, ~38
 
 ## Results
 
-Practice set (10 cubes, pars 14–16): **10/10 solved, score 725519**,
-moves `[19, 18, 18, 19, 19, 19, 20, 19, 19, 16]`.
+Practice set (10 cubes, pars 14–16): **10/10 solved, score 736744**,
+moves `[19, 18, 18, 19, 19, 19, 19, 18, 19, 16]`.
 
 Self-generated test (30 scrambles, same generation method as the kit: uniform length 16–18,
 uniform face turns with same/opposite-face rejection; mulberry32 seed 20261207; solved in
-three batches of 10 with a fresh budget per batch): **all 30 solved, mean score 745128,
-worst case 20 moves**. See `selfgen.mjs`.
+three batches of 10 with a fresh budget per batch): **all 30 solved, mean score 758813,
+worst case 19 moves**. See `selfgen.mjs`.
 
 Determinism: two consecutive practice runs produce byte-identical `solution.txt` files
 (sha256 compared). All budgets are node counts; there is no clock or unseeded randomness in
