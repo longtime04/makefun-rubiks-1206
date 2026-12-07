@@ -832,7 +832,7 @@ function verifySolution(cubie, moves) {
 }
 
 // ---------------------------------------------------------------- driver
-const TOTAL_BUDGET = 50000000;
+const TOTAL_BUDGET = 110000000;
 
 function solveAll(states) {
   let used = 0;
